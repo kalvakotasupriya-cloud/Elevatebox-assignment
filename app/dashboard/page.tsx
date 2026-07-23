@@ -1,8 +1,9 @@
 "use client";
 
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
-export default function DashboardPage() {
+function DashboardContent() {
   const searchParams = useSearchParams();
 
   const name = searchParams.get("name");
@@ -35,10 +36,7 @@ export default function DashboardPage() {
                 href="/create"
                 className="bg-blue-600 hover:bg-blue-700 transition rounded-xl shadow-lg p-8 text-white"
               >
-                <h2 className="text-2xl font-bold mb-2">
-                  📝 Create Document
-                </h2>
-
+                <h2 className="text-2xl font-bold mb-2">📝 Create Document</h2>
                 <p>Create a new draft document.</p>
               </a>
 
@@ -46,10 +44,7 @@ export default function DashboardPage() {
                 href="/my-documents"
                 className="bg-green-600 hover:bg-green-700 transition rounded-xl shadow-lg p-8 text-white"
               >
-                <h2 className="text-2xl font-bold mb-2">
-                  📂 My Documents
-                </h2>
-
+                <h2 className="text-2xl font-bold mb-2">📂 My Documents</h2>
                 <p>View and submit your documents.</p>
               </a>
             </>
@@ -60,10 +55,7 @@ export default function DashboardPage() {
               href="/review"
               className="bg-yellow-500 hover:bg-yellow-600 transition rounded-xl shadow-lg p-8 text-white"
             >
-              <h2 className="text-2xl font-bold mb-2">
-                ✅ Review Documents
-              </h2>
-
+              <h2 className="text-2xl font-bold mb-2">✅ Review Documents</h2>
               <p>Approve or reject submitted documents.</p>
             </a>
           )}
@@ -74,10 +66,7 @@ export default function DashboardPage() {
                 href="/publish"
                 className="bg-purple-600 hover:bg-purple-700 transition rounded-xl shadow-lg p-8 text-white"
               >
-                <h2 className="text-2xl font-bold mb-2">
-                  🚀 Publish Documents
-                </h2>
-
+                <h2 className="text-2xl font-bold mb-2">🚀 Publish Documents</h2>
                 <p>Publish approved documents.</p>
               </a>
 
@@ -85,10 +74,7 @@ export default function DashboardPage() {
                 href="/audit"
                 className="bg-red-600 hover:bg-red-700 transition rounded-xl shadow-lg p-8 text-white"
               >
-                <h2 className="text-2xl font-bold mb-2">
-                  📋 Audit Logs
-                </h2>
-
+                <h2 className="text-2xl font-bold mb-2">📋 Audit Logs</h2>
                 <p>View complete document history.</p>
               </a>
             </>
@@ -96,10 +82,7 @@ export default function DashboardPage() {
 
           {role === "VIEWER" && (
             <div className="bg-gray-700 rounded-xl shadow-lg p-8 text-white">
-              <h2 className="text-2xl font-bold mb-2">
-                👀 View Documents
-              </h2>
-
+              <h2 className="text-2xl font-bold mb-2">👀 View Documents</h2>
               <p>Published documents are available to viewers.</p>
             </div>
           )}
@@ -118,5 +101,13 @@ export default function DashboardPage() {
 
       </div>
     </div>
+  );
+}
+
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-center">Loading...</div>}>
+      <DashboardContent />
+    </Suspense>
   );
 }
