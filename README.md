@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ElevateBox Document Workflow
 
-## Getting Started
+## Tech Stack
 
-First, run the development server:
+- Next.js 16
+- TypeScript
+- Prisma ORM
+- SQLite
+- Tailwind CSS
+
+## Features
+
+- User Authentication
+- Role-Based Access Control
+- Document Creation
+- Submit for Review
+- Approve/Reject Documents
+- Publish Documents
+- Version Control
+- Audit Logs
+
+## Workflow
+
+DRAFT → SUBMITTED → APPROVED → PUBLISHED
+
+## Installation
+
+```bash
+npm install
+```
+
+```bash
+npx prisma migrate dev
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## User Roles
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Author**: Create and submit documents.
+- **Reviewer**: Approve or reject submitted documents.
+- **Admin**: Publish approved documents and view audit logs.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Database
 
-## Learn More
+- SQLite
+- Prisma ORM
 
-To learn more about Next.js, take a look at the following resources:
+## Author
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Sai Supriya Kalvakota

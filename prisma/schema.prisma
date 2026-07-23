@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  VIEWER
+  AUTHOR
+  REVIEWER
+  ADMIN
+}
+
+enum DocumentStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  REJECTED
+  PUBLISHED
+  ARCHIVED
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  role      Role
+
+  documents Document[]
+  auditLogs AuditLog[]
+}
+
+model Document {
+  id        Int              @id @default(autoincrement())
+  title     String
+  body      String
+  status    DocumentStatus   @default(DRAFT)
+  version   Int              @default(1)
+
+  ownerId   Int
+  owner     User             @relation(fields: [ownerId], references: [id])
+
+  auditLogs AuditLog[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id         Int @id @default(autoincrement())
+
+  documentId Int
+  document   Document @relation(fields: [documentId], references: [id])
+
+  userId     Int
+  user       User @relation(fields: [userId], references: [id])
+
+  action     String
+
+  oldStatus  DocumentStatus?
+  newStatus  DocumentStatus?
+
+  comment    String?
+
+  createdAt  DateTime @default(now())
+}
